@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pantauan tinggi muka air Jakarta</title>
+<title>Pantauan Pintu Air Jakarta</title>
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#f2f5f8;--mute:#9aa6b4;--line:#262c34;--soft:#0c0f13;--key:#5cc8ff;--head:#000;
 --s1:#ff4d4d;--s2:#ffe11a;--s3:#4d9fff;--n:#2fd36b}
@@ -43,17 +43,53 @@ th.p{padding:8px 12px;font-size:14px}
 .r{text-align:right;font-variant-numeric:tabular-nums}.m,small{color:var(--mute);font-size:14px}
 .warn{background:#2a2005;border:1px solid #b98a00;border-radius:10px;padding:12px 16px;margin:12px 0;max-width:none}
 .bg{height:12px;min-width:110px}.bg i{display:block;height:12px;background:#5cc8ff;border-radius:0 4px 4px 0}
-.old{display:block;font-size:13px;color:#ffb84d}[hidden]{display:none!important}
+td.name a{color:inherit;text-decoration-color:var(--mute);text-underline-offset:3px}.old{display:block;font-size:13px;color:#ffb84d}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding:20px 0 40px}footer p+p{margin-top:8px}
 @media(max-width:600px){th,td{padding:9px}td.name{white-space:normal;min-width:130px}}
+/* ---- Mode layar (videotron). Semua ukuran memakai --u, jadi mengikuti ukuran layar ---- */
+#wall{--u:min(1vw,1.777vh);display:none;height:100vh;padding:calc(var(--u)*1.2) calc(var(--u)*1.6);gap:calc(var(--u)*1);grid-template-rows:auto auto auto minmax(0,1fr);overflow:hidden;font-size:calc(var(--u)*1.35);line-height:1.2}
+body.wall{overflow:hidden}body.wall #wall{display:grid}body.wall>header,body.wall>main,body.wall>footer{display:none}
+#wall h1{font-size:calc(var(--u)*2.5);margin:0}#wall h2{font-size:calc(var(--u)*1.55);margin:0 0 calc(var(--u)*.6)}
+.wh{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2)}
+#wall .src{font-size:calc(var(--u)*1.1);color:var(--mute);margin-top:calc(var(--u)*.3);white-space:nowrap}
+.clk{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.clk b{font-size:calc(var(--u)*3.4);line-height:1}.clk span{color:var(--mute);margin-inline-end:calc(var(--u)*1)}
+#wst{padding:calc(var(--u)*.5) calc(var(--u)*1.2);border-radius:99px;font-weight:600;border:2px solid var(--n);color:var(--n);white-space:nowrap}
+#wst.bad{background:var(--s1);border-color:var(--s1);color:#000}
+.wt{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1)}
+.wt div{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:calc(var(--u)*.7);border-left:calc(var(--u)*.7) solid var(--c,#3a4452);padding:calc(var(--u)*.4) calc(var(--u)*1.6);font-size:calc(var(--u)*2.2);font-weight:600}
+.wt b{font-size:calc(var(--u)*5.6);line-height:1.05;font-variant-numeric:tabular-nums}.wt .on{background:var(--c);color:#000}
+#wrt{display:flex;align-items:center;gap:calc(var(--u)*1.4);height:calc(var(--u)*4.6);border:1px solid var(--line);border-radius:calc(var(--u)*.7);padding:0 calc(var(--u)*1.2)}
+#wall #wrh{margin:0;flex:none;font-size:calc(var(--u)*1.7)}#wrl{--r:2.1;flex:1;max-height:100%;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.4)}
+#wrl span{font-size:calc(var(--u)*var(--r));font-weight:700;line-height:1.1;border-radius:calc(var(--u)*.4);padding:calc(var(--u)*.15) calc(var(--u)*.7);color:#000}#wrl .more{background:var(--line);color:var(--ink)}#wrl .none{color:var(--mute);font-weight:400;font-size:calc(var(--u)*1.5);padding:0}
+.wm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:calc(var(--u)*1.8)}
+.wm>div{display:flex;flex-direction:column}.fill{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.wr{flex:1 1 0;max-height:calc(var(--u)*6);display:grid;grid-template-columns:calc(var(--u)*3) minmax(0,1fr) calc(var(--u)*8) calc(var(--u)*10);column-gap:calc(var(--u)*1.1);align-items:center;align-content:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.wr .num{grid-row:1/3}.wr .rt{--s:1.4;grid-column:2/5;font-size:calc(var(--u)*var(--s));font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis}.wr .rt.m{color:var(--mute);font-weight:400}.wr .tag{padding:calc(var(--u)*.12) 0}
+.num{width:calc(var(--u)*2.8);height:calc(var(--u)*2.8);border-radius:50%;display:grid;place-items:center;color:#000;font-weight:700;font-size:calc(var(--u)*1.5)}
+.tag{border-radius:calc(var(--u)*.4);padding:calc(var(--u)*.35) 0;text-align:center;font-weight:700;color:#000;font-size:calc(var(--u)*1.4)}
+.nm{font-size:calc(var(--u)*1.7);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.rt .late{color:#ffb84d}.rt .nb{background:#fff;color:#000;border-radius:99px;padding:0 calc(var(--u)*.6);margin-inline-end:calc(var(--u)*.5)}
+.lv{font-size:calc(var(--u)*2);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+#map{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:calc(var(--u)*.7);background:#0c0f13}
+#tiles{position:absolute;inset:0;filter:invert(1) hue-rotate(180deg) grayscale(.92) brightness(.75) contrast(1.1)}#tiles img{position:absolute;max-width:none}
+#pins{position:absolute;inset:0;width:100%;height:100%}#pins text{font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#000}
+.halo{animation:halo 1.8s infinite}@keyframes halo{from{opacity:.75}to{opacity:0;stroke-width:calc(var(--u)*2.4)}}
+.at,#south{position:absolute;background:#000c;color:#dfe5ec;padding:2px 8px;border-radius:4px}.at{right:6px;top:6px;font-size:max(11px,calc(var(--u)*.7))}#south{left:calc(var(--u)*.8);bottom:calc(var(--u)*.8);font-size:calc(var(--u)*1.2)}
+.ctl{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;opacity:0;transition:opacity .3s}.mv .ctl,.ctl:focus-within{opacity:1}body.wall:not(.mv){cursor:none}
 </style></head><body>
-<header><div class="w"><div><h1>Pantauan tinggi muka air Jakarta</h1><p id="fresh" role="status"></p></div><button id="ref">Muat ulang</button></div></header>
+<div id="wall"><div class="wh"><div><h1>Pantauan Pintu Air Jakarta</h1><p class="src">Sumber: Posko Banjir, Dinas SDA DKI Jakarta · poskobanjir.dsdadki.web.id</p></div><div id="wst" role="status"></div><div class="clk"><span id="wd"></span><b id="wk"></b></div></div>
+<div class="wt" id="wt4"></div>
+<div id="wrt"><h2 id="wrh">Rute perlu dipantau</h2><div id="wrl"></div></div>
+<div class="wm"><div><div id="map"><div id="tiles"></div><svg id="pins" role="img" aria-label="Peta lokasi pengamatan"></svg><span id="south"></span><span class="at">© <a style="color:inherit" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div></div>
+<div><h2 id="wlt"></h2><div class="fill" id="wl"></div></div></div>
+<div class="ctl"><button id="fs">Layar penuh</button><button id="todet">Detail dan filter</button></div></div>
+<header><div class="w"><div><h1>Pantauan Pintu Air Jakarta</h1><p id="fresh" role="status"></p></div><span class="bar" style="margin:0"><button id="towall">Mode layar</button><button id="ref">Muat ulang</button></span></div></header>
 <main>
 <section><div class="w"><div class="hero"><div class="tot"><span id="tl">Lokasi di atas Normal</span><b id="tn"></b><span class="m" id="td"></span></div><div id="chips" role="group" aria-label="Filter status siaga"></div></div><h2>Lokasi pengamatan</h2><p id="sum"></p>
 <div class="bar"><div class="pick"><button id="pb" aria-expanded="false" aria-controls="pop"></button>
 <div class="pop" id="pop" hidden><input type="search" id="q" placeholder="Cari lokasi atau sungai" aria-label="Cari lokasi atau sungai"><div class="list" id="list"></div><div class="bar" style="margin:0"><button id="none">Kosongkan</button><button id="done">Selesai</button></div></div></div>
-<button id="reset">Hapus semua filter</button><button id="csv">Unduh CSV</button></div>
-<div class="scroll"><table id="wt"><thead><tr></tr></thead><tbody></tbody></table></div></div></section>
+<select id="rf" aria-label="Filter rute" hidden></select><button id="reset">Hapus semua filter</button><button id="csv">Unduh CSV</button></div>
+<p class="m" id="rn"></p><div class="scroll" style="margin-top:10px"><table id="wt"><thead><tr></tr></thead><tbody></tbody></table></div></div></section>
 <section style="background:var(--soft)"><div class="w"><h2>Curah hujan, tertinggi di atas</h2><p id="rs"></p><p class="warn" id="rw" hidden></p>
 <div class="bar"><label for="met">Urutkan menurut</label><select id="met"><option value="day">Akumulasi harian (07.00–06.59)</option><option value="now">Curah hujan saat itu</option><option value="week">Akumulasi 1 minggu</option><option value="month">Akumulasi 1 bulan</option></select></div>
 <div class="scroll" style="background:var(--bg)"><table id="rt"><thead><tr></tr></thead><tbody></tbody></table></div></div></section>
@@ -64,46 +100,46 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px}footer p+p{margin-to
 {
 // ---- Data tersimpan (24 Des 2026, 10.47 WIB); dipakai hanya bila sumber tidak bisa dimuat ----
 const SNAP='2026-12-24T10:47:20+07:00';
-// id|lokasi|sungai|tinggi mm|sebelumnya mm|waktu|status|siaga1|siaga2|siaga3
-const W0=`155|Bendung Cibalok - Gadog 1|Ciliwung|180|178|10:40|N|2100|1600|900
-151|Bendung Katulampa 1|Ciliwung|300|297|10:40|N|2000|1500|800
-118|P.S. Depok 2|Ciliwung|1070|1124|10:40|N|3500|2700|2000
-176|Waduk Kampung Rambutan 1|Cipinang|-70|-55|10:40|N|3000|2500|2000
-122|P.A. Manggarai 2|Ciliwung|6070|6029|10:40|N|9500|8500|7500
-114|P.S. Krukut Hulu 2|Krukut|640|640|10:10|N|3000|2500|1500
-165|Pompa Cideng 1|Cideng Siantar|370|363|10:40|N|3000|2500|1500
-163|P.A. Karet 1|Banjir Kanal Barat|3450|3462|10:40|N|6000|5500|4500
-203|P.A. Marina Ancol 1 (Laut)|Laut|2420|2462|10:40|2|2500|2000|1700
-166|P.A. Marina Ancol 1 (Kali)|Kali|1760|1772|10:40|3|2500|2000|1700
-162|Pompa Pasar Ikan 1|Laut|2530|2501|10:40|1|2500|2000|1700
-167|Rumah Pompa Pluit 1|Waduk Pluit|-1780|-1787|10:40|N|450|0|-500
-160|P.S. Pesanggrahan 1|Pesanggrahan|800|800|10:00|N|3500|2500|1500
-158|P.S. Angke Hulu 1|Angke|160|160|10:40|N|3000|2500|1500
-150|P.S. Sunter Hulu|Sunter|680|677|10:40|N|2500|2000|1400
-126|P.A. Pulo Gadung 2|Sunter|3170|3188|10:40|N|7700|7000|5500
-164|Pompa Yos Sudarso 1|Sunter Timur|2180|2036|10:10|N|6000|5500|5000
-169|P.A. Kaliduri 1|Kali Duri|2000|2009|10:40|N|3200|2700|2200
-172|P.A. Istiqlal 1|Ciliwung|1420|1428|10:40|N|3500|3000|2500
-171|P.A. Jembatan Merah 1|Ciliwung|1520|1526|10:40|3|2500|2000|1500
-170|P.A. Ancol Flushing 1|Ciliwung|1800|1810|10:40|3|2200|1900|1800
-178|P.A. HEK Kramat Jati 1|Kali Baru Timur|2050|2058|10:40|3|3000|2500|2000
-107|P.A. Cengkareng Drain|Cengkareng|2950|2968|10:40|2|3100|2700|1900
-180|Pompa Kamal Muara (Ultrasonic)|Kali Kamal|1300|1317|10:49|N|3000|2500|2000
-186|Pompa Lagoa (Ultrasonic)|Kali Sunter|1380|1380|10:45|N|3000|2500|2000
-188|Pompa Cilincing (Ultrasonic)|Kali Rawa Malang|1350|1347|10:45|N|3000|2500|2000
-189|Jembatan Pasir Jambu|Ciliwung|2260|2262|10:40|N|7680|7280|6980
-191|Jembatan Kuning Cikambangan|Ciliwung|590|597|10:40|N|6460|6060|5760
-192|Jembatan Jalan Raya Tapos|Kali Sunter|470|470|10:40|N|3410|3010|2720
-193|Jembatan MT. Haryono|Ciliwung|1080|1102|10:40|N|6930|6530|6230
-194|Rumah Pompa Tipala|Cipinang|480|487|10:40|N|2320|1920|1620
-195|Taman Jati Cimel|Sunter|270|268|10:40|N|2680|2260|1970
-197|Jembatan Jl. L. Malahayati|Ciliwung|570|573|10:40|N|2850|2430|2140
-196|Waduk Kaja Ciracas|Cipinang|470|473|10:40|N|2000|1500|1000
-198|Jembatan Kali Krukut|Kali Krukut|750|759|10:40|N|2970|1670|870
-199|Rumah Pompa Kemang-2|Kali Krukut|670|679|10:40|N|3750|3250|2950
-200|Rumah Pompa Atma Jaya|Kali Krukut|1430|1432|10:40|N|3640|2930|2730
-201|Posko SDA Palmerah|Kali Grogol|680|681|10:40|N|1830|1430|1130
-204|Pompa RW 01 Semanan|Jakarta Barat|2170|2174|10:40|2|3140|1940|440`;
+// id|lokasi|sungai|tinggi mm|sebelumnya mm|waktu|status|siaga1|siaga2|siaga3|lintang|bujur
+const W0=`155|Bendung Cibalok - Gadog 1|Ciliwung|180|178|10:40|N|2100|1600|900|-6.653375|106.869567
+151|Bendung Katulampa 1|Ciliwung|300|297|10:40|N|2000|1500|800|-6.633167|106.836806
+118|P.S. Depok 2|Ciliwung|1070|1124|10:40|N|3500|2700|2000|-6.400514|106.832143
+176|Waduk Kampung Rambutan 1|Cipinang|-70|-55|10:40|N|3000|2500|2000|-6.308509|106.880899
+122|P.A. Manggarai 2|Ciliwung|6070|6029|10:40|N|9500|8500|7500|-6.207825|106.848458
+114|P.S. Krukut Hulu 2|Krukut|640|640|10:10|N|3000|2500|1500|-6.3439|106.798874
+165|Pompa Cideng 1|Cideng Siantar|370|363|10:40|N|3000|2500|1500|-6.173404|106.806509
+163|P.A. Karet 1|Banjir Kanal Barat|3450|3462|10:40|N|6000|5500|4500|-6.198023|106.810169
+203|P.A. Marina Ancol 1 (Laut)|Laut|2420|2462|10:40|2|2500|2000|1700|-6.125585|106.830154
+166|P.A. Marina Ancol 1 (Kali)|Kali|1760|1772|10:40|3|2500|2000|1700|-6.12648|106.830006
+162|Pompa Pasar Ikan 1|Laut|2530|2501|10:40|1|2500|2000|1700|-6.126264|106.809638
+167|Rumah Pompa Pluit 1|Waduk Pluit|-1780|-1787|10:40|N|450|0|-500|-6.109552|106.797342
+160|P.S. Pesanggrahan 1|Pesanggrahan|800|800|10:00|N|3500|2500|1500|-6.397147|106.771833
+158|P.S. Angke Hulu 1|Angke|160|160|10:40|N|3000|2500|1500|-6.218026|106.694077
+150|P.S. Sunter Hulu|Sunter|680|677|10:40|N|2500|2000|1400|-6.31792|106.920901
+126|P.A. Pulo Gadung 2|Sunter|3170|3188|10:40|N|7700|7000|5500|-6.191|106.904194
+164|Pompa Yos Sudarso 1|Sunter Timur|2180|2036|10:10|N|6000|5500|5000|-6.154855|106.886326
+169|P.A. Kaliduri 1|Kali Duri|2000|2009|10:40|N|3200|2700|2200|-6.142445|106.790185
+172|P.A. Istiqlal 1|Ciliwung|1420|1428|10:40|N|3500|3000|2500|-6.168284|106.831393
+171|P.A. Jembatan Merah 1|Ciliwung|1520|1526|10:40|3|2500|2000|1500|-6.148949|106.834232
+170|P.A. Ancol Flushing 1|Ciliwung|1800|1810|10:40|3|2200|1900|1800|-6.130054|106.831272
+178|P.A. HEK Kramat Jati 1|Kali Baru Timur|2050|2058|10:40|3|3000|2500|2000|-6.28783|106.870729
+107|P.A. Cengkareng Drain|Cengkareng|2950|2968|10:40|2|3100|2700|1900|-6.165577|106.748585
+180|Pompa Kamal Muara (Ultrasonic)|Kali Kamal|1300|1317|10:49|N|3000|2500|2000|-6.096189|106.718522
+186|Pompa Lagoa (Ultrasonic)|Kali Sunter|1380|1380|10:45|N|3000|2500|2000|-6.110317|106.906947
+188|Pompa Cilincing (Ultrasonic)|Kali Rawa Malang|1350|1347|10:45|N|3000|2500|2000|-6.100906|106.940361
+189|Jembatan Pasir Jambu|Ciliwung|2260|2262|10:40|N|7680|7280|6980|-6.529392|106.803944
+191|Jembatan Kuning Cikambangan|Ciliwung|590|597|10:40|N|6460|6060|5760|-6.427713|106.814505
+192|Jembatan Jalan Raya Tapos|Kali Sunter|470|470|10:40|N|3410|3010|2720|-6.404388|106.888737
+193|Jembatan MT. Haryono|Ciliwung|1080|1102|10:40|N|6930|6530|6230|-6.24379|106.86265
+194|Rumah Pompa Tipala|Cipinang|480|487|10:40|N|2320|1920|1620|-6.27708|106.87985
+195|Taman Jati Cimel|Sunter|270|268|10:40|N|2680|2260|1970|-6.256839|106.9050277
+197|Jembatan Jl. L. Malahayati|Ciliwung|570|573|10:40|N|2850|2430|2140|-6.23959|106.87893
+196|Waduk Kaja Ciracas|Cipinang|470|473|10:40|N|2000|1500|1000|-6.32847|106.88053
+198|Jembatan Kali Krukut|Kali Krukut|750|759|10:40|N|2970|1670|870|-6.36624|106.79441
+199|Rumah Pompa Kemang-2|Kali Krukut|670|679|10:40|N|3750|3250|2950|-6.25517|106.808577
+200|Rumah Pompa Atma Jaya|Kali Krukut|1430|1432|10:40|N|3640|2930|2730|-6.216418|106.816838
+201|Posko SDA Palmerah|Kali Grogol|680|681|10:40|N|1830|1430|1130|-6.19685|106.79354
+204|Pompa RW 01 Semanan|Jakarta Barat|2170|2174|10:40|2|3140|1940|440|-6.1551|106.7152`;
 // lokasi|kota|harian|saat itu|1 minggu|1 bulan|jam
 const R0=`Cideng|KOTA JAKARTA PUSAT|0|0|1|259|14:30
 SCH. Katulampa|KOTA BOGOR|0|0|20|325|14:30
@@ -156,11 +192,11 @@ const ST={1:['Bahaya','s1',0],2:['Siaga','s2',1],3:['Waspada','s3',2],N:['Normal
 const mk=(o,i)=>{ // jarak = cm menuju batas siaga berikutnya
   const next={N:o.t3,3:o.t2,2:o.t1}[o.st], lab={N:'Waspada',3:'Siaga',2:'Bahaya'}[o.st];
   return {...o,no:i+1,cm:o.mm/10,d:(o.mm-o.prev)/10,sev:ST[o.st][2],gap:next==null||isNaN(next)?(o.st==='1'?(o.t1-o.mm)/10:NaN):(next-o.mm)/10,lab}};
-let water=W0.split('\n').map((l,i)=>{const a=l.split('|');return mk({id:a[0],name:a[1],river:a[2],mm:+a[3],prev:+a[4],at:`2026-12-24T${a[5]}:00+07:00`,st:a[6],t1:+a[7],t2:+a[8],t3:+a[9]},i)});
+let water=W0.split('\n').map((l,i)=>{const a=l.split('|');return mk({id:a[0],name:a[1],river:a[2],mm:+a[3],prev:+a[4],at:`2026-12-24T${a[5]}:00+07:00`,st:a[6],t1:+a[7],t2:+a[8],t3:+a[9],la:+a[10],lo:+a[11]},i)});
 let rain=R0.split('\n').map(l=>{const a=l.split('|');return{name:a[0],city:a[1],day:+a[2],now:+a[3],week:+a[4],month:+a[5],at:`2022-06-27T${a[6]}:00+07:00`}});
 let live=null, failed=false, busy=false;
 
-const KEY='tma-filter-v1';let F={st:[],loc:[],sort:'sev',dir:1};
+const KEY='tma-filter-v1';let F={st:[],loc:[],rt:'',sort:'sev',dir:1};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.st)&&Array.isArray(s.loc))F={...F,...s}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(F))}catch{}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -169,23 +205,36 @@ const dt=(d,o)=>new Date(d).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',...o
 const full=d=>dt(d,{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB';
 const city=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(/^Kota /,'').replace(/^Kabupaten /,'Kab. ');
 
-const byLoc=()=>F.loc.length?water.filter(r=>F.loc.includes(r.id)):water;
-const shown=()=>{const k=F.sort,v=r=>k==='at'?+new Date(r.at):r[k];
+// ---- Rute: dibaca dari rute.csv di folder yang sama. Kolom: id dan/atau lokasi, rute ----
+let routes={},none=new Set(),rowsBad=[],hasRoutes=false;
+const nz=t=>t.toLowerCase().replace(/[^a-z0-9]/g,''),rt=r=>routes[r.id]||[],rs=(a,b)=>a.localeCompare(b,'id',{numeric:true});
+function parse(t,d){const o=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===d){r.push(c);c=''}else if(x==='\n'){r.push(c);o.push(r);r=[];c=''}else if(x!=='\r')c+=x}r.push(c);o.push(r);return o}
+async function loadRoutes(){try{const q=await fetch('rute.csv?t='+Date.now(),{cache:'no-store'});if(!q.ok){if(q.status===404){routes={};none=new Set();rowsBad=[];hasRoutes=false}return}
+  const t=(await q.text()).replace(/^\ufeff/,''),h=t.split('\n')[0],d=[',',';','\t'].sort((a,b)=>h.split(b).length-h.split(a).length)[0],[H,...B]=parse(t,d),at=x=>H.findIndex(c=>x.test(c.trim()));
+  const I=at(/^id$/i),L=at(/lokasi|pompa|pintu/i),T=at(/rute|route/i),m={},bad=[],no=new Set();if(T<0||(I<0&&L<0)){rowsBad=['judul kolom harus memuat "lokasi" dan "rute"'];routes={};hasRoutes=false;return}
+  for(const b of B){const l=(b[T]||'').split(/[;,|\n]/).map(x=>x.trim()).filter(x=>x&&x!=='-');if(!(b[T]||'').trim())continue;const id=(b[I]||'').trim(),n=nz(b[L]||'');
+    const w=water.find(r=>id&&r.id===id)||water.find(r=>n&&nz(r.name)===n);if(!w){bad.push(b[L]||id);continue}if(!l.length){no.add(w.id);continue}m[w.id]=[...new Set([...(m[w.id]||[]),...l])].sort(rs)}
+  routes=m;none=no;rowsBad=bad;hasRoutes=Object.keys(m).length>0}catch{}}
+const byLoc=()=>water.filter(r=>(!F.loc.length||F.loc.includes(r.id))&&(!F.rt||rt(r).includes(F.rt)));
+const shown=()=>{const k=F.sort,v=r=>k==='at'?+new Date(r.at):k==='rt'?rt(r).join():r[k];
   return byLoc().filter(r=>!F.st.length||F.st.includes(r.st)).sort((a,b)=>{const x=v(a),y=v(b);
     if(typeof x==='number'){if(isNaN(x)!==isNaN(y))return isNaN(x)?1:-1;if(x!==y&&!isNaN(x))return(x-y)*F.dir}
     else{const c=x.localeCompare(y,'id');if(c)return c*F.dir}
     return (k==='sev'?(a.gap-b.gap)||0:0)||a.no-b.no})};
+const nameCell=r=>{const t=el('td','name');if(isNaN(r.la)||isNaN(r.lo))t.textContent=r.name;else{const a=el('a','',r.name);a.href=`https://www.google.com/maps?q=${r.la},${r.lo}`;a.target='_blank';a.rel='noopener';a.title='Buka di Google Maps';t.append(a)}return t};
 const chg=d=>{const t=el('td','r');if(isNaN(d))t.textContent='–';else t.append(el('span',d>0?'up':d<0?'dn':'eq',d>0?'▲':d<0?'▼':'▶'),d>0?` naik ${fm(d)}`:d<0?` turun ${fm(-d)}`:' tetap');return t};
-const COL=[['no','No','r'],['name','Lokasi pengamatan','name'],['sev','Status'],['cm','Tinggi air (cm)','r'],['d','Perubahan (cm)','r'],['gap','Jarak ke batas berikutnya'],['river','Sungai/kali'],['at','Waktu ukur']];
+const COL=[['no','No','r'],['name','Lokasi pengamatan','name'],['sev','Status'],['cm','Tinggi air (cm)','r'],['d','Perubahan (cm)','r'],['gap','Jarak ke batas berikutnya'],['river','Sungai/kali'],['at','Waktu ukur'],['rt','Rute']];
 
 function drawWater(){
   const base=byLoc();$('chips').replaceChildren(...['1','2','3','N','?'].filter(s=>s!=='?'||water.some(r=>r.st==='?')).map(s=>{
     const n=base.filter(r=>r.st===s).length,b=el('button','chip c'+(s==='?'?'x':s)+(n?'':' zero'));b.id='st-'+(s==='?'?'x':s);b.setAttribute('aria-pressed',F.st.includes(s));const h=el('span');h.append(el('span','dot '+ST[s][1]),ST[s][0]);b.append(h,el('b','',n),el('small','',{1:'Paling berat',2:'Di bawah Bahaya',3:'Di bawah Siaga',N:'Belum mencapai Waspada'}[s]||''));
     b.onclick=()=>{F.st=F.st.includes(s)?F.st.filter(x=>x!==s):[...F.st,s];draw();$(b.id).focus()};return b}));
-  const al=base.filter(r=>'123'.includes(r.st)).length;$('tn').textContent=al;$('td').textContent=`dari ${base.length} lokasi${F.loc.length?' pilihan':''}`;document.title=`(${al} di atas Normal) Pantauan tinggi muka air Jakarta`;
+  const al=base.filter(r=>'123'.includes(r.st)).length;$('tn').textContent=al;$('td').textContent=`dari ${base.length} lokasi${F.loc.length||F.rt?' pilihan':''}`;document.title=`(${al} di atas Normal) Pantauan Pintu Air Jakarta`;
   $('pb').textContent=F.loc.length?`Lokasi: ${F.loc.length} dipilih ▾`:'Pilih lokasi ▾';
-  $('reset').hidden=!F.st.length&&!F.loc.length;
-  $('wt').tHead.rows[0].replaceChildren(...COL.map(([k,t,c])=>{const h=el('th',c==='r'?'r':'');h.setAttribute('aria-sort',F.sort===k?(F.dir>0?'ascending':'descending'):'none');
+  $('reset').hidden=!F.st.length&&!F.loc.length&&!F.rt;
+  const all=[...new Set(Object.values(routes).flat())].sort(rs);$('rf').hidden=!hasRoutes;$('rf').replaceChildren(...['',...all].map(x=>{const o=el('option','',x?'Rute '+x:'Semua rute');o.value=x;return o}));$('rf').value=F.rt;
+  $('rn').textContent=(hasRoutes?'':'Rute belum ditampilkan: isi rute.csv dan unggah di samping halaman ini. ')+(rowsBad.length?'Perlu diperiksa di rute.csv: '+rowsBad.join(', ')+'.':'');
+  $('wt').tHead.rows[0].replaceChildren(...COL.filter(c=>c[0]!=='rt'||hasRoutes).map(([k,t,c])=>{const h=el('th',c==='r'?'r':'');h.setAttribute('aria-sort',F.sort===k?(F.dir>0?'ascending':'descending'):'none');
     const b=el('button','',t+(F.sort===k?(F.dir>0?' ↑':' ↓'):''));b.onclick=()=>{F.dir=F.sort===k?-F.dir:(k==='cm'||k==='d'?-1:1);F.sort=k;draw();$('wt').tHead.rows[0].cells[COL.findIndex(x=>x[0]===k)].firstChild.focus()};h.append(b);return h}));
   const rows=shown(),nw=Date.now();
   $('sum').textContent=`Menampilkan ${rows.length} dari ${water.length} lokasi. Klik kotak status di atas untuk memfilter.`;
@@ -193,7 +242,7 @@ function drawWater(){
     const g=isNaN(r.gap)?'–':r.st==='1'?`${fm(-r.gap)} cm di atas batas Bahaya`:`${fm(r.gap)} cm ke ${r.lab}`;
     const w=el('td','',dt(r.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})),age=(nw-new Date(r.at))/60e3;
     if(age>60){w.append(' ',el('span','old','data terlambat'));w.title='Pembacaan lebih dari 60 menit yang lalu'}
-    tr.append(el('td','r m',r.no),el('td','name',r.name),s,el('td','r',fm(r.cm)),chg(r.d),el('td','',g),el('td','',r.river),w);return tr})
+    tr.append(el('td','r m',r.no),nameCell(r),s,el('td','r',fm(r.cm)),chg(r.d),el('td','',g),el('td','',r.river),w,...(hasRoutes?[el('td','',rt(r).join(', ')||'–')]:[]));return tr})
    :[(()=>{const tr=el('tr'),td=el('td','','Tidak ada lokasi yang cocok dengan filter ini.');td.colSpan=COL.length;tr.append(td);return tr})()]));
 }
 function drawList(){const q=$('q').value.trim().toLowerCase(),rows=water.filter(r=>(r.name+' '+r.river).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'id'));
@@ -207,26 +256,70 @@ function drawRain(){const k=$('met').value,rows=[...rain].sort((a,b)=>b[k]-a[k]|
   $('rt').tBodies[0].replaceChildren(...rows.map((r,i)=>{const tr=el('tr'),b=el('td'),g=el('div','bg'),f=el('i');f.style.width=(r[k]||0)/mx*100+'%';g.append(f);b.append(g);
     tr.append(el('td','r m',i+1),el('td','name',r.name),el('td','',city(r.city)),el('td','r',fm(r[k])),b);if(k==='day')tr.append(el('td','',cat(r.day)));return tr}))}
 function drawFresh(){$('fresh').textContent=busy?'Memuat data terbaru…':live?`${failed?'Gagal memperbarui. Data terakhir':'Data langsung, diperbarui'} ${full(live)}${failed?'':'. Otomatis tiap 5 menit.'}`:`Bukan data langsung: salinan ${full(SNAP)}. Sumber tidak bisa dimuat dari tampilan ini.`}
-function draw(){save();drawWater();drawFresh()}
+// ---- Mode layar ----
+let pg=0,tk=0,raised={};const hm=d=>dt(d,{hour:'2-digit',minute:'2-digit'});
+// Peta: proyeksi Web Mercator, ubin OpenStreetMap yang digelapkan. Nomor pin = nomor di daftar.
+const SV='http://www.w3.org/2000/svg',sv=(t,a,x)=>{const e=document.createElementNS(SV,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const mx=lo=>(lo+180)/360,my=la=>{const q=Math.sin(la*Math.PI/180);return .5-Math.log((1+q)/(1-q))/(4*Math.PI)},SOUTH=-6.37;let vkey='';
+function drawMap(al,u){const w=$('map').clientWidth,h=$('map').clientHeight,P=water.filter(r=>!isNaN(r.la)&&!isNaN(r.lo));if(!w||!h||!P.length)return;
+  const far=P.filter(r=>r.la<SOUTH),wide=far.some(r=>r.sev<3),V=wide?P:P.filter(r=>r.la>=SOUTH),X=V.map(r=>mx(r.lo)),Y=V.map(r=>my(r.la)),pad=3.6*u;
+  const x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),S=Math.min((w-2*pad)/(x1-x0||1e-4),(h-2*pad)/(y1-y0||1e-4)),ox=(x0+x1)/2*S-w/2,oy=(y0+y1)/2*S-h/2;
+  $('south').hidden=wide||!far.length;$('south').textContent=`↓ ${far.length} lokasi hulu di selatan peta: tidak ada peringatan`;
+  const key=[w,h,S.toFixed(0),ox.toFixed(0),oy.toFixed(0)].join();if(key!==vkey){vkey=key;const T=$('tiles');T.replaceChildren();
+    if(location.protocol.startsWith('http')){const z=Math.min(18,Math.floor(Math.log2(S/256))),n=2**z,t=S/n;for(let a=Math.floor(ox/t);a*t<ox+w;a++)for(let b=Math.floor(oy/t);b*t<oy+h;b++){const g=new Image();g.alt='';g.onerror=()=>{g.remove();vkey=''};g.style.cssText=`left:${a*t-ox}px;top:${b*t-oy}px;width:${t+.6}px;height:${t+.6}px`;g.src=`https://tile.openstreetmap.org/${z}/${a}/${b}.png`;T.append(g)}}}
+  const at=r=>[mx(r.lo)*S-ox,my(r.la)*S-oy],G=$('pins');G.replaceChildren();G.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  for(const r of V.filter(r=>r.sev>=3)){const[x,y]=at(r),c=sv('circle',{cx:x,cy:y,r:.55*u,fill:r.st==='N'?'var(--n)':'var(--mute)',stroke:'#000','stroke-width':.15*u});c.append(sv('title',{},r.name));G.append(c)}
+  const R=1.45*u,Q=al.map((r,i)=>({r,i})).filter(q=>P.includes(q.r)).map(q=>{const[x,y]=at(q.r);return{...q,X:x,Y:y,x,y}});
+  for(let k=0;k<150;k++)for(let a=0;a<Q.length;a++)for(let b=a+1;b<Q.length;b++){const p=Q[a],q=Q[b];let dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>=2.15*R)continue;if(d<.01){dx=1;dy=a-b;d=Math.hypot(dx,dy)}const m=(2.15*R-d)/2/d;p.x-=dx*m;p.y-=dy*m;q.x+=dx*m;q.y+=dy*m;for(const o of[p,q]){o.x=Math.min(w-R*1.2,Math.max(R*1.2,o.x));o.y=Math.min(h-R*1.2,Math.max(R*1.2,o.y))}}
+  const col=q=>`var(--${ST[q.r.st][1]})`;for(const q of Q)if(Math.hypot(q.x-q.X,q.y-q.Y)>.3*R){G.append(sv('line',{x1:q.X,y1:q.Y,x2:q.x,y2:q.y,stroke:col(q),'stroke-width':.22*u}),sv('circle',{cx:q.X,cy:q.Y,r:.32*u,fill:col(q)}))}
+  for(const q of [...Q].reverse()){if(q.r.st==='1')G.append(sv('circle',{class:'halo',cx:q.x,cy:q.y,r:R,fill:'none',stroke:col(q),'stroke-width':.3*u}));const c=sv('circle',{cx:q.x,cy:q.y,r:R,fill:col(q),stroke:'#000','stroke-width':.2*u});c.append(sv('title',{},q.r.name));G.append(c,sv('text',{x:q.x,y:q.y,'font-size':1.5*u},q.i+1))}}
+function drawWall(){if(!document.body.classList.contains('wall'))return;
+  const u=Math.min(innerWidth/100,innerHeight*.01777),al=water.filter(r=>r.sev<3).sort((a,b)=>a.sev-b.sev||a.gap-b.gap||0);
+  $('wt4').replaceChildren(...['1','2','3','N'].map(k=>{const c=water.filter(r=>r.st===k).length,e=el('div','c'+k+(k==='1'&&c?' on':''));e.append(el('span','',ST[k][0]),el('b','',c));return e}));
+  const box=$('wl');$('wlt').textContent=' ';const cap=Math.max(1,Math.floor(box.clientHeight/(4*u))),pages=Math.max(1,Math.ceil(al.length/cap));pg%=pages;
+  $('wlt').textContent=`${al.length} dari ${water.length} lokasi di atas Normal`+(pages>1?` (halaman ${pg+1}/${pages})`:'');
+  box.replaceChildren(...(al.length?al.slice(pg*cap,pg*cap+cap).map((r,i)=>{const e=el('div','wr'),nm=el('div','nm',r.name.replace(' (Ultrasonic)','')),L=rt(r),sm=el('div','rt'+(L.length?'':' m')),lv=el('div','lv',fm(r.cm,0)+' cm ');
+    if(Date.now()-raised[r.id]<9e5)sm.append(el('span','nb','baru naik'));sm.append(L.length?'Rute '+L.join(', '):none.has(r.id)?'Tidak ada rute':'Rute belum diisi');if(Date.now()-new Date(r.at)>36e5)sm.append(el('span','late',` · data ${hm(r.at)}`));
+    lv.append(el('span',r.d>0?'up':r.d<0?'dn':'eq',isNaN(r.d)?'':r.d>0?'▲':r.d<0?'▼':'▶'));
+    e.append(el('span','num '+ST[r.st][1],pg*cap+i+1),nm,el('span','tag '+ST[r.st][1],ST[r.st][0]),lv,sm);return e}):[el('p','nm','Semua lokasi Normal.')]));
+  for(const e of box.querySelectorAll('.rt'))for(let z=1.4;e.scrollWidth>e.clientWidth&&z>.95;){z-=.05;e.style.setProperty('--s',z)}
+  const best={};for(const r of al)for(const x of rt(r))best[x]=Math.min(best[x]??9,r.sev);
+  const A=Object.keys(best).sort((a,b)=>best[a]-best[b]||rs(a,b)),B=$('wrl'),over=()=>B.scrollHeight>4.4*u;$('wrh').textContent='Rute perlu dipantau'+(A.length?`: ${A.length}`:'');
+  $('wrh').style.minWidth='';B.replaceChildren(...(A.length?A.map(x=>el('span',['s1','s2','s3'][best[x]],x)):[el('span','none',hasRoutes?'Tidak ada':'Daftar rute belum diisi')]));
+  let z=2.1;B.style.setProperty('--r',z);while(over()&&z>1.4){z-=.05;B.style.setProperty('--r',z)}
+  if(over()){const base=$('wrh').textContent;$('wrh').textContent=base+' (00/00)';const lines=[];let top=null;for(const e of B.children){if(top===null||Math.abs(e.offsetTop-top)>2){lines.push([]);top=e.offsetTop}lines.at(-1).push(e)}
+    const per=Math.max(1,Math.floor(4.4*u/(B.scrollHeight/lines.length))),n=Math.ceil(lines.length/per),k=tk%n;B.replaceChildren(...lines.slice(k*per,k*per+per).flat());$('wrh').style.minWidth=$('wrh').offsetWidth+'px';$('wrh').textContent=`${base} (${k+1}/${n})`}
+  drawMap(al,u);
+  const newest=Math.max(...water.map(r=>+new Date(r.at)||0)),late=Date.now()-newest>36e5,x=$('wst');x.className=!live||failed||late?'bad':'';
+  x.textContent=!live?`Bukan data langsung: salinan ${full(SNAP)}`:failed?`Gagal memperbarui, data terakhir ${hm(live)}`:late?`Sumber terlambat, ukur terakhir ${full(newest)}`:`Data langsung, diperbarui ${hm(live)}`}
+const tick=()=>{$('wk').textContent=hm(Date.now());$('wd').textContent=dt(Date.now(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+let lock;const awake=async()=>{try{if(document.body.classList.contains('wall')&&!document.hidden)lock=await navigator.wakeLock?.request('screen')}catch{}};
+function mode(){const h=location.hash;document.body.classList.toggle('wall',h==='#detail'?false:h==='#layar'||innerWidth>=1000);if(!document.body.classList.contains('wall'))lock?.release?.();drawWall();awake()}
+$('todet').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();location.hash='detail'};$('towall').onclick=()=>{location.hash='layar'};
+$('fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};
+let mv;addEventListener('pointermove',()=>{document.body.classList.add('mv');clearTimeout(mv);mv=setTimeout(()=>document.body.classList.remove('mv'),3000)});
+addEventListener('hashchange',mode);addEventListener('resize',mode);tick();setInterval(tick,1000);setInterval(()=>{pg++;tk++;drawWall()},12000);
+$('rf').onchange=()=>{F.rt=$('rf').value;draw()};
+function draw(){save();drawWater();drawFresh();drawWall()}
 
 async function xml(f){const r=await fetch(BASE+f+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(r.status);
   const d=new DOMParser().parseFromString(await r.text(),'text/xml');if(d.querySelector('parsererror')||!d.documentElement.children.length)throw Error('xml');
   return[...d.documentElement.children].map(e=>k=>e.querySelector(k)?.textContent.trim()??'')}
 async function load(){if(busy)return;busy=true;drawFresh();
   const [a,b]=await Promise.allSettled([xml('xmldata.xml'),xml('xmldatahujannew.xml')]);
-  if(a.status==='fulfilled'){water=a.value.map((g,i)=>mk({id:g('ID_PINTU_AIR'),name:g('NAMA_PINTU_AIR'),river:g('LOKASI'),mm:num(g('TINGGI_AIR')),prev:num(g('TINGGI_AIR_SEBELUMNYA')),at:g('TANGGAL'),st:/siaga\s*([123])/i.exec(g('STATUS_SIAGA').replace(/^status/i,''))?.[1]??(/normal/i.test(g('STATUS_SIAGA'))?'N':'?'),t1:num(g('SIAGA1')),t2:num(g('SIAGA2')),t3:num(g('SIAGA3'))},i));live=new Date();failed=false;F.loc=F.loc.filter(i=>water.some(r=>r.id===i))}else failed=true;
+  if(a.status==='fulfilled'){const was=live?Object.fromEntries(water.map(r=>[r.id,r.sev])):{};water=a.value.map((g,i)=>mk({id:g('ID_PINTU_AIR'),name:g('NAMA_PINTU_AIR'),river:g('LOKASI'),mm:num(g('TINGGI_AIR')),prev:num(g('TINGGI_AIR_SEBELUMNYA')),at:g('TANGGAL'),st:/siaga\s*([123])/i.exec(g('STATUS_SIAGA').replace(/^status/i,''))?.[1]??(/normal/i.test(g('STATUS_SIAGA'))?'N':'?'),t1:num(g('SIAGA1')),t2:num(g('SIAGA2')),t3:num(g('SIAGA3')),la:num(g('LATITUDE')),lo:num(g('LONGITUDE'))},i));for(const r of water)if(r.sev<was[r.id])raised[r.id]=Date.now();live=new Date();failed=false;F.loc=F.loc.filter(i=>water.some(r=>r.id===i))}else failed=true;
   if(b.status==='fulfilled')rain=b.value.map(g=>({name:g('NAMA_LOKASI_PEMANTAUAN'),city:g('KOTA_KAB'),day:num(g('KETINGGIAN_HARI_INI')),now:num(g('SELISIH_TERAKHIR')),week:num(g('CURAH_HUJAN_1_MINGGU')),month:num(g('CURAH_HUJAN_1_BULAN')),at:g('TANGGAL_TERAKHIR')}));
-  busy=false;draw();drawRain();if($('pop').hidden)drawList()}
+  await loadRoutes();if(F.rt&&!Object.values(routes).flat().includes(F.rt))F.rt='';busy=false;draw();drawRain();if($('pop').hidden)drawList()}
 
 const pop=o=>{$('pop').hidden=!o;$('pb').setAttribute('aria-expanded',o);if(o){drawList();$('q').focus()}};
 $('pb').onclick=()=>pop($('pop').hidden);$('done').onclick=()=>{pop(false);$('pb').focus()};$('q').oninput=drawList;
-$('none').onclick=()=>{F.loc=[];draw();drawList()};$('reset').onclick=()=>{F.loc=[];F.st=[];draw()};
+$('none').onclick=()=>{F.loc=[];draw();drawList()};$('reset').onclick=()=>{F.loc=[];F.st=[];F.rt='';draw()};
 addEventListener('pointerdown',e=>{if(!e.target.closest('.pick'))pop(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pop').hidden){pop(false);$('pb').focus()}});
 $('met').onchange=drawRain;$('ref').onclick=load;
 $('csv').onclick=()=>{const q=v=>`"${String(v).replace(/"/g,'""')}"`,n=v=>isNaN(v)?'':v;
-  const t=[['no','lokasi','sungai','tinggi_cm','perubahan_cm','status','waktu','batas_bahaya_cm','batas_siaga_cm','batas_waspada_cm'],...shown().map(r=>[r.no,r.name,r.river,n(r.cm),n(r.d),ST[r.st][0],r.at,n(r.t1/10),n(r.t2/10),n(r.t3/10)])].map(r=>r.map(q).join(',')).join('\n');
+  const t=[['no','lokasi','sungai','tinggi_cm','perubahan_cm','status','waktu','batas_bahaya_cm','batas_siaga_cm','batas_waspada_cm','lintang','bujur','rute'],...shown().map(r=>[r.no,r.name,r.river,n(r.cm),n(r.d),ST[r.st][0],r.at,n(r.t1/10),n(r.t2/10),n(r.t3/10),n(r.la),n(r.lo),rt(r).join('; ')])].map(r=>r.map(q).join(',')).join('\n');
   const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='tinggi-muka-air.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-draw();drawRain();load();setInterval(()=>{if(!document.hidden)load()},EVERY);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!live||Date.now()-live>EVERY))load()});
+mode();draw();drawRain();load();setInterval(load,EVERY);
+document.addEventListener('visibilitychange',()=>{awake();if(!document.hidden&&(!live||Date.now()-live>EVERY))load()});
 }
 </script></body></html>
